@@ -1,85 +1,116 @@
-export default function Home() {
+import EngineTriad from "@/app/components/EngineTriad";
+import SectionBlock from "@/app/components/SectionBlock";
+import ProcessFlow from "@/app/components/ProcessFlow";
+import CTAButton from "@/app/components/CTAButton";
+import StatementBlock from "@/app/components/StatementBlock";
+import SplitSection from "@/app/components/SplitSection";
+import CTABand from "@/app/components/CTABand";
+import InsightCard from "@/app/components/InsightCard";
+import HomeHeroCarousel from "@/app/components/HomeHeroCarousel";
+import { ctas } from "@/lib/company";
+import { getAllInsights, getFeaturedInsight } from "@/lib/content";
+
+export default async function HomePage() {
+  const [insights, featuredInsight] = await Promise.all([
+    getAllInsights().then((all) => all.slice(0, 3)),
+    getFeaturedInsight(),
+  ]);
+
   return (
-    <main className="bg-gray-50 min-h-screen text-gray-800">
-      {/* HERO */}
-      <section className="px-6 py-20 max-w-6xl mx-auto text-center">
-        <h1 className="text-5xl font-bold mb-6">
-          Welcome to <span className="text-blue-600">OCHIGA</span>
-        </h1>
-        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-          Smart estate management, smart home automation, IoT, visitor management,
-          and innovative digital property solutions — all in one platform powered
-          by OCHIGA Technologies.
+    <main>
+      {/* HERO — Phase 4A cinematic story carousel (Development / Oyi /
+          Ochiga Private / Insights). See app/components/HomeHeroCarousel.tsx. */}
+      <HomeHeroCarousel insight={featuredInsight} />
+
+      {/* THREE ENGINES */}
+      <SectionBlock eyebrow="The Ochiga Ecosystem" title="Three engines. One ecosystem.">
+        <EngineTriad />
+      </SectionBlock>
+
+      {/* FROM LAND TO LIVING ASSET */}
+      <SectionBlock
+        eyebrow="From Land to Living Asset"
+        title="Land, capital, expertise, technology and market access, brought together deliberately."
+        description="Ochiga brings together land, capital, specialist expertise, technology and market access around carefully selected development opportunities."
+      >
+        <ProcessFlow numbered steps={["Opportunity", "JV", "Design", "Capital", "Development", "Sales / Offtake", "Oyi Integration", "Operations"]} />
+      </SectionBlock>
+
+      {/* DEVELOPMENT PREVIEW */}
+      <SplitSection
+        eyebrow="Ochiga Development"
+        title="Development built for what comes next."
+        description="Ochiga originates, structures and delivers intelligent real-estate developments through direct development, joint ventures and strategic partnerships — starting with a disciplined residential focus."
+        surfaceLabel="Prime Vertical Living — Development Study"
+        tone="charcoal"
+        imageSrc="/images/development/development-skyline-dusk.webp"
+        imageAlt="Illustrative concept render of a premium waterfront residential skyline at dusk"
+      >
+        <CTAButton href="/development" variant="secondary">Explore Development</CTAButton>
+      </SplitSection>
+
+      {/* OYI PREVIEW */}
+      <SplitSection
+        eyebrow="Oyi"
+        title="Buildings that continue to evolve."
+        description="Traditional development ends at handover. Ochiga developments continue: design, build, connect, operate, learn, improve — with Oyi as the operating layer."
+        surfaceLabel="Oyi — Building Operating Technology"
+        tone="red"
+        reverse
+        imageSrc="/images/oyi/oyi-smart-lobby-dashboard.webp"
+        imageAlt="Illustrative concept render of an Oyi-powered building lobby showing residents, access and utility data"
+      >
+        <CTAButton href="/technology" variant="secondary">Discover Oyi</CTAButton>
+      </SplitSection>
+
+      {/* OCHIGA PRIVATE PREVIEW */}
+      <SectionBlock
+        eyebrow="Ochiga Private"
+        title="Private access to real estate opportunities."
+        description="A private investment circle connecting selected investors to carefully considered real-estate opportunities and development partnerships."
+        tone="light"
+      >
+        <CTAButton href={ctas.requestMembership.href}>{ctas.requestMembership.label}</CTAButton>
+      </SectionBlock>
+
+      {/* PARTNER WITH OCHIGA */}
+      <CTABand
+        eyebrow="Partner With Ochiga"
+        title="Pathways to work with us."
+        description="Landowners, capital partners, buyers and professional partners — Ochiga works through a structured ecosystem, not a single generic enquiry form."
+        ctas={[
+          { label: "Landowner", href: "/partnerships/landowners", variant: "secondary" },
+          { label: "Capital Partner", href: "/partnerships/capital", variant: "secondary" },
+          { label: "Buyer", href: "/partnerships/buyers", variant: "secondary" },
+          { label: "Professional Partner", href: "/partnerships/professional", variant: "secondary" },
+        ]}
+      />
+
+      {/* OUR JOURNEY */}
+      <SectionBlock eyebrow="Our Journey" title="Built environment experience, brought into an integrated ecosystem.">
+        <p className="max-w-2xl text-ochiga-white/65 leading-relaxed">
+          Ochiga&apos;s journey began in the built environment, through specialist construction finishes,
+          flooring and project delivery — expanding through broader construction delivery, building
+          technology, and Oyi, into the integrated development and technology company Ochiga is today.
         </p>
+        <CTAButton href="/about" variant="ghost">Read our journey →</CTAButton>
+      </SectionBlock>
 
-        <div className="mt-8 flex justify-center gap-4">
-          <a
-            href="#about"
-            className="px-6 py-3 bg-blue-600 text-white rounded-md shadow hover:bg-blue-700"
-          >
-            Learn More
-          </a>
-          <a
-            href="#contact"
-            className="px-6 py-3 border border-gray-400 rounded-md hover:bg-gray-200"
-          >
-            Contact Us
-          </a>
-        </div>
-      </section>
-
-      {/* FEATURES */}
-      <section id="about" className="px-6 py-20 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-semibold text-center mb-12">What We Do</h2>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <Feature
-              title="Smart Home Automation"
-              text="Control lighting, gates, energy systems, and security with our IoT-powered solutions."
-            />
-            <Feature
-              title="Estate Management"
-              text="Visitor tracking, billing automation, resident database, and digital community tools."
-            />
-            <Feature
-              title="Access Control"
-              text="QR codes, biometrics, and intelligent gate management for secure estate access."
-            />
+      {/* INSIGHTS */}
+      {insights.length ? (
+        <SectionBlock eyebrow="Insights" title="Recent Ochiga perspectives.">
+          <div className="grid gap-6 md:grid-cols-3">
+            {insights.map((insight) => (
+              <InsightCard key={insight.slug} insight={insight} />
+            ))}
           </div>
-        </div>
-      </section>
+        </SectionBlock>
+      ) : null}
 
-      {/* CONTACT */}
-      <section id="contact" className="px-6 py-20 bg-gray-100">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-semibold mb-4">Get in Touch</h2>
-          <p className="text-gray-600 mb-8">
-            Have a question or want to partner with OCHIGA? We’d love to hear from you.
-          </p>
-
-          <a
-            href="mailto:info@ochiga.com.ng"
-            className="px-6 py-3 bg-blue-600 text-white rounded-md shadow hover:bg-blue-700"
-          >
-            Email Us
-          </a>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="py-6 text-center text-gray-600 text-sm">
-        © {new Date().getFullYear()} OCHIGA Technologies. All rights reserved.
-      </footer>
+      {/* FINAL CTA */}
+      <StatementBlock eyebrow="Ochiga" statement="We Build Intelligent Places.">
+        <CTAButton href={ctas.primary.href}>{ctas.primary.label}</CTAButton>
+      </StatementBlock>
     </main>
-  );
-}
-
-function Feature({ title, text }) {
-  return (
-    <div className="p-6 border rounded-lg shadow-sm bg-gray-50">
-      <h3 className="text-xl font-bold mb-3">{title}</h3>
-      <p className="text-gray-600">{text}</p>
-    </div>
   );
 }
